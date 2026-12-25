@@ -8,6 +8,16 @@ Each folder is one Thikana service. Add it with **Add service**, where it runs: 
 | Folder | Root directory | Build command | Start command | What it serves |
 |---|---|---|---|---|
 | `vision-qwen25vl` | `vision-qwen25vl` | `bash build.sh` | `bash start.sh` | `POST /v1/chat/completions` with pictures (Ollama, Qwen2.5-VL 7B) |
+| `speech-whisper` | `speech-whisper` | `bash build.sh` | `bash start.sh` | `POST /v1/audio/transcriptions` (Whisper large-v3-turbo, GPU card 0) |
+| `voice-kokoro` | `voice-kokoro` | `bash build.sh` | `bash start.sh` | `POST /v1/audio/speech` (Kokoro 82M, on the CPU) |
+| `image-sdxl` | `image-sdxl` | `bash build.sh` | `bash start.sh` | `POST /v1/images/generations` (Stable Diffusion XL, GPU card 1) |
+
+All of them also answer `GET /v1/models` and `GET /health` (the health path to set on the service); `speech-whisper` and `image-sdxl` have `GET /gpu` to read GPU memory.
+Set the service's health path to `/health` for the three Python services, and `/` for the Ollama one.
+
+Tests without a GPU: `STUB=1 python tests/test_stubs.py` (needs fastapi, httpx, numpy, pillow, python-multipart).
+
+Licenses: Whisper is MIT, Kokoro is Apache-2.0, Stable Diffusion XL base is CreativeML OpenRAIL++-M, Qwen2.5-VL 7B is Apache-2.0. Check each before commercial use.
 
 A session has 2 x 15 GB of GPU memory, about 21 GB of disk and no Docker, and services on one pool share the GPUs: keep the total in mind.
 Each model's license applies to its weights; see the README in its folder.
