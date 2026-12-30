@@ -47,3 +47,10 @@ with load("image-sdxl") as c:
     assert r.status_code == 200 and png.startswith(b"\x89PNG\r\n\x1a\n"), r.text[:100]
     assert c.post("/v1/images/generations", json={"prompt": "x", "size": "banana"}).status_code == 422
 print("sdxl ok")
+
+with load("image-sdxl-tpu") as c:
+    r = c.post("/v1/images/generations", json={"model": "sdxl", "prompt": "a cat", "n": 1, "size": "512x512", "response_format": "b64_json"})
+    png = base64.b64decode(r.json()["data"][0]["b64_json"])
+    assert r.status_code == 200 and png.startswith(b"\x89PNG"), r.text[:100]
+    assert c.post("/v1/images/generations", json={"prompt": "x", "size": "banana"}).status_code == 422
+print("sdxl-tpu ok")

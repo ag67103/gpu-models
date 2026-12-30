@@ -11,6 +11,7 @@ Each folder is one Thikana service. Add it with **Add service**, where it runs: 
 | `speech-whisper` | `speech-whisper` | `bash build.sh` | `bash start.sh` | `POST /v1/audio/transcriptions` (Whisper large-v3-turbo, GPU card 0) |
 | `voice-kokoro` | `voice-kokoro` | `bash build.sh` | `bash start.sh` | `POST /v1/audio/speech` (Kokoro 82M, on the CPU) |
 | `image-sdxl` | `image-sdxl` | `bash build.sh` | `bash start.sh` | `POST /v1/images/generations` (Stable Diffusion XL, GPU card 1) |
+| `image-sdxl-tpu` | `image-sdxl-tpu` | `bash build.sh` | `bash start.sh` | Same route on a **TPU v5e-8** (JAX/Flax SDXL, one picture per chip). Untested on a real TPU yet. |
 
 All of them also answer `GET /v1/models` and `GET /health` (the health path to set on the service); `speech-whisper` and `image-sdxl` have `GET /gpu` to read GPU memory.
 Set the service's health path to `/health` for the three Python services, and `/` for the Ollama one.
@@ -21,3 +22,5 @@ Licenses: Whisper is MIT, Kokoro is Apache-2.0, Stable Diffusion XL base is Crea
 
 A session has 2 x 15 GB of GPU memory, about 21 GB of disk and no Docker, and services on one pool share the GPUs: keep the total in mind.
 Each model's license applies to its weights; see the README in its folder.
+
+`voice-kokoro` uses only the CPU, so it should run on a GPU session or a TPU session unchanged (set the service to run on either).
